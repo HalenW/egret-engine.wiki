@@ -1,4 +1,5 @@
 # **Egret UI Editor**
+## 本篇主要说明  Egret UI Editor 使用说明，以及Skin添加
 ##  简介
 Egret UI Editor是一款开源式的2D游戏开发代码编辑软件，该软件可以帮助用户轻松完成2D游戏开发的各种工作，使游戏开发更加简单方便，软件界面简单，功能键清晰，满足用户对各种2D游戏开发功能的需求，有效提高游戏开发效率。
 
@@ -67,13 +68,38 @@ Egret UI Editor绿色版编辑器的主要功能是可视化地编辑Egret项目
 Run -A
 发现项目无法显示场景,需要在代码中引用场景
 ### 5、引用场景（皮肤）
-1. 方法一
+两种方式的区别在于，组建的创建加载过程不同。
+具体参照官方：[EUI customizeSkin](https://github.com/egret-labs/egret-docs/tree/master/extension/EUI/skin/customizeSkin)
+
+1. 方法一 加载文件
+
 创建引用场景类 Eui-Demo/Src/StartScene.Ts 具体代码
 ![image](https://github.com/HalenW/egret-engine/assets/10172747/39978153-153a-4b02-9488-7c4109268537)
+`
+class TestMySkin extends eui.Component implements eui.UIComponent{
+
+    constructor(){
+        super();
+    }
+
+    protected partAdded(partName: string, instance: any): void {
+        super.partAdded(partName, instance);
+    }
+
+    protected childrenCreated(): void {
+        super.childrenCreated();
+    }
+}
+`
 这个时候你可能急着去运行项目了，发现没什么Luan用，不报错也不展示
 因为你没在Main.Ts引用使用这个场景
 This.AddChild(New StartScene());
-2. 方法二
+
+![image](https://github.com/HalenW/egret-engine/assets/10172747/314b1c4e-fcd7-4fe0-b112-0f54dffe5f8b)
+
+
+2. 方法二 通过Theme主题管理使用
+
 创建引用场景类 Demo/Src/StartScene.Ts 具体代码
 ![image](https://github.com/HalenW/egret-engine/assets/10172747/b7a2a461-1082-4061-b7b0-c882fd121fd9)
 
@@ -83,6 +109,26 @@ This.AddChild(New StartScene());
 然后运行还是不显示，因为没有绑定场景
 绑定方法为修改Resource/Default.Thm.Json 配置文件
 ![image](https://github.com/HalenW/egret-engine/assets/10172747/d43c5f65-2f17-4c5e-8797-2bd30008fd79)
+
+`
+class TestMySkin extends eui.Component implements eui.UIComponent{
+
+    constructor(){
+        super();
+
+        this.skinName = "resource/eui_skins/Myskins.exml";
+    }
+
+    protected partAdded(partName: string, instance: any): void {
+        super.partAdded(partName, instance);
+    }
+
+    protected childrenCreated(): void {
+        super.childrenCreated();
+    }
+}
+`
+
 
 ### 6、运行项目
 命令：Egret Run -A
@@ -94,7 +140,24 @@ This.AddChild(New StartScene());
 解决方法（配置 Properties.Json 文件）
 ![image](https://github.com/HalenW/egret-engine/assets/10172747/41cbeece-31b8-4757-9aef-4870fe4ccf83)
 
+`
+  "eui": {
+     "exmlRoot": [
+      "resource/eui_skins",
+      "resource/my_skins"
+    ]
+  }
+`
+
 这个时候我们就能看见场景了
 ![image](https://github.com/HalenW/egret-engine/assets/10172747/bd9bb640-1fad-4241-b9c2-53a58685166d)
+
+## 注意事项
+UI Editor 用来处理 Lanucher 创建的EUI 项目； 
+
+[详细使用参照官方](https://github.com/egret-labs/egret-docs/tree/master/extension/EUI/skin/)
+
+如下：添加在 Resource  和  resource/eui_skins  区别
+![image](https://github.com/HalenW/egret-engine/assets/10172747/307e9da8-7b1f-47d2-9582-19d338bd22ac)![image](https://github.com/HalenW/egret-engine/assets/10172747/49edbb3e-6133-4870-9ba3-3b07a625b1af)
 
 
