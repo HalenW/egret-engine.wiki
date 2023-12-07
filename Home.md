@@ -16,7 +16,7 @@ Egret UI Editor绿色版编辑器的主要功能是可视化地编辑Egret项目
 通过设置关键帧，即可自动创建补间动画，实现各种酷炫的界面动画效果
 
 ##  功能介绍
-1、资源管理器
+### 1、资源管理器
 ![image](https://github.com/HalenW/egret-engine/assets/10172747/459578a4-34ca-47e6-b551-8c91aed74f32)
 
 资源管理器面板可以用来浏览和管理项目中的 EXML 皮肤文件
@@ -25,59 +25,56 @@ Egret UI Editor绿色版编辑器的主要功能是可视化地编辑Egret项目
 可以使用右键菜单来查看所有的操作
 注：您可以通过快捷键 Ctrl+P / ⌘+P 呼出打开文件的快捷面板。⌘
 
-2、界面编辑器
+### 2、界面编辑器
 ![image](https://github.com/HalenW/egret-engine/assets/10172747/7b7601bb-b3c0-481d-873e-1e665d21b142)
 
 可以编辑界面，制作动画，修改Exml源码，以及预览界面最终效果
 
-3、图层
+### 3、图层
 ![image](https://github.com/HalenW/egret-engine/assets/10172747/486cb42f-6269-4272-955d-0830f46423aa)
 
 图层面板可以通过拖拽来改变界面中元素图层的上下层级关系
 
-4、资源库
+### 4、资源库
 ![image](https://github.com/HalenW/egret-engine/assets/10172747/ac3f2081-869d-4d1d-bc4d-94a7c4b52ba9)
 
 通过资源库面板 ，可以将资源素材拖拽到页面场景中去，通过下方的搜索资源框，输入文件名，可以快速查找资源
 
-5、组件
+### 5、组件
 ![image](https://github.com/HalenW/egret-engine/assets/10172747/b04700fb-cc66-4f06-9912-514074001ea1)
 
 通过组件面板，可以将默认的控件和自定义组件，拖拽到页面场景中去
 
-6、属性控制
+### 6、属性控制
 ![image](https://github.com/HalenW/egret-engine/assets/10172747/7f701252-b717-4715-8fe5-3f0308f9e270)
 
 属性控制面板，可以调节对应元素的各个属性
 
 ## 使用方法
-1、EgretLauncher 创建网页项目
+### 1、EgretLauncher 创建网页项目
 ![image](https://github.com/HalenW/egret-engine/assets/10172747/ebdd2e42-cf67-43e8-8b87-affa14921421)
 
-2、用该软件打开项目
+### 2、用该软件打开项目
 ![image](https://github.com/HalenW/egret-engine/assets/10172747/6672d82e-72ed-4cb1-943e-fad719305267)
 
-3、创建场景
+### 3、创建场景
 将场景创建在Resource/Eui_skins/目录下
 创建场景Resource/Eui_skins/Myskins/StartSceneSkin.Exml
 配置场景显示内容（场景、控件、约束、尺寸位置）
 ![image](https://github.com/HalenW/egret-engine/assets/10172747/60c20bb9-1b4e-42b1-b3a9-7664f2e5da8c)
 
-4、命令运行项目 Run -A
+### 4、命令运行项目 
+Run -A
 发现项目无法显示场景,需要在代码中引用场景
-5、引用场景（皮肤）
-方法一
-创建引用场景类
-Eui-Demo/Src/StartScene.Ts
-具体代码
+### 5、引用场景（皮肤）
+1. 方法一
+创建引用场景类 Eui-Demo/Src/StartScene.Ts 具体代码
 ![image](https://github.com/HalenW/egret-engine/assets/10172747/39978153-153a-4b02-9488-7c4109268537)
 这个时候你可能急着去运行项目了，发现没什么Luan用，不报错也不展示
 因为你没在Main.Ts引用使用这个场景
 This.AddChild(New StartScene());
-方法二
-创建引用场景类
-Demo/Src/StartScene.Ts
-具体代码
+2. 方法二
+创建引用场景类 Demo/Src/StartScene.Ts 具体代码
 ![image](https://github.com/HalenW/egret-engine/assets/10172747/b7a2a461-1082-4061-b7b0-c882fd121fd9)
 
 这个时候你可能急着去运行项目了，发现没什么Luan用，不报错也不展示
@@ -87,12 +84,12 @@ This.AddChild(New StartScene());
 绑定方法为修改Resource/Default.Thm.Json 配置文件
 ![image](https://github.com/HalenW/egret-engine/assets/10172747/d43c5f65-2f17-4c5e-8797-2bd30008fd79)
 
-6、运行项目
+### 6、运行项目
 命令：Egret Run -A
 来吧，展示（可以用该软件工具进行调试）
 ![image](https://github.com/HalenW/egret-engine/assets/10172747/9566cd14-c50e-41b5-af5c-799ec93adad9)
 
-7、可能问题
+### 7、可能问题
 当创建场景时没有创建在Resource/Eui_skins/这个目录下，而是创建在了Resource/这个目录下，创建为Resource/My_skins/MySceneSkin.Exml，这个时候我们在Egret UI Editor软件中无法看到我们创建的场景
 解决方法（配置 Properties.Json 文件）
 ![image](https://github.com/HalenW/egret-engine/assets/10172747/41cbeece-31b8-4757-9aef-4870fe4ccf83)
