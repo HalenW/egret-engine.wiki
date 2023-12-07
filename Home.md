@@ -77,22 +77,7 @@ Run -A
 
 创建引用场景类 Eui-Demo/Src/StartScene.Ts 具体代码
 ![image](https://github.com/HalenW/egret-engine/assets/10172747/39978153-153a-4b02-9488-7c4109268537)
-`
-class TestMySkin extends eui.Component implements eui.UIComponent{
 
-    constructor(){
-        super();
-    }
-
-    protected partAdded(partName: string, instance: any): void {
-        super.partAdded(partName, instance);
-    }
-
-    protected childrenCreated(): void {
-        super.childrenCreated();
-    }
-}
-`
 这个时候你可能急着去运行项目了，发现没什么Luan用，不报错也不展示
 因为你没在Main.Ts引用使用这个场景
 This.AddChild(New StartScene());
@@ -111,26 +96,6 @@ This.AddChild(New StartScene());
 然后运行还是不显示，因为没有绑定场景
 绑定方法为修改Resource/Default.Thm.Json 配置文件
 ![image](https://github.com/HalenW/egret-engine/assets/10172747/d43c5f65-2f17-4c5e-8797-2bd30008fd79)
-
-`
-class TestMySkin extends eui.Component implements eui.UIComponent{
-
-    constructor(){
-        super();
-
-        this.skinName = "resource/eui_skins/Myskins.exml";
-    }
-
-    protected partAdded(partName: string, instance: any): void {
-        super.partAdded(partName, instance);
-    }
-
-    protected childrenCreated(): void {
-        super.childrenCreated();
-    }
-}
-`
-
 
 ### 6、运行项目
 命令：Egret Run -A
